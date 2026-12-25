@@ -20,7 +20,7 @@ test('un modérateur ne consulte pas le journal : 403', async () => {
 
 test('un administrateur consulte le journal : 200', async () => {
   connectedAs('admin');
-  jest.spyOn(AuditLog, 'find').mockReturnValue({ sort: () => ({ limit: async () => [] }) });
+  jest.spyOn(AuditLog, 'find').mockReturnValue({ sort: () => ({ limit: () => ({ populate: async () => [] }) }) });
   await request(app).get('/api/audit-logs').set('Authorization', bearer()).expect(200);
 });
 

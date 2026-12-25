@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1d2433; }
+nav a { margin-right: 1rem; }
+input, select, textarea, button { padding: .4rem; margin: 0 .5rem .5rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; }
+.row { cursor: pointer; }
+.row:hover { background: #eef3ff; }
+.columns { display: flex; gap: 1.5rem; align-items: flex-start; }
+.columns > div { flex: 2; }
+aside { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; position: sticky; top: 1rem; }
+textarea { display: block; width: 95%; min-height: 5rem; }
+.error { color: #b00020; }

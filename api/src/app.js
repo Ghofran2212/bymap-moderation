@@ -9,10 +9,11 @@ app.use(express.json());
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/reports', require('./routes/reports'));
+app.use('/api/stats', require('./routes/stats'));
 
 // Journal : administrateur seulement, lecture seule (aucune route d'écriture)
 app.get('/api/audit-logs', authenticate, requireRole('admin'), async (req, res) => {
-  res.json(await AuditLog.find().sort({ at: -1 }).limit(100));
+  res.json(await AuditLog.find().sort({ at: -1 }).limit(100).populate('actor', 'name role'));
 });
 
 // Erreurs : message clair pour le client, détail gardé côté serveur
